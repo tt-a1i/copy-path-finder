@@ -1,44 +1,47 @@
 <div align="center">
-  <img src="docs/images/app-icon.png" width="112" alt="Copy Path app icon">
-  <h1>Copy Path for Finder</h1>
-  <p><strong>One right-click. The full POSIX path. Nothing else.</strong></p>
+  <img src="docs/images/app-icon.png" width="112" alt="复制路径应用图标">
+  <h1>Finder 复制路径</h1>
+  <p><strong>右键一下，复制完整路径。仅此而已。</strong></p>
+  <p>
+    <strong>简体中文</strong> · <a href="README_EN.md">English</a>
+  </p>
   <p>
     <img alt="macOS 13+" src="https://img.shields.io/badge/macOS-13%2B-111827?logo=apple&amp;logoColor=white">
     <img alt="Swift 5" src="https://img.shields.io/badge/Swift-5-F05138?logo=swift&amp;logoColor=white">
     <img alt="Finder Sync" src="https://img.shields.io/badge/Finder-Sync-16A5F8">
-    <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-22C55E"></a>
+    <a href="LICENSE"><img alt="MIT 许可证" src="https://img.shields.io/badge/License-MIT-22C55E"></a>
   </p>
 </div>
 
-![Copy Path for Finder — select a file, open the context menu, and copy its full path](docs/images/readme-hero.png)
+![Finder 复制路径——选中文件，打开右键菜单，复制完整路径](docs/images/readme-hero.png)
 
-Copy Path is a tiny native macOS utility that adds **复制路径** (Copy Path) directly to Finder's contextual menu. It copies absolute POSIX paths such as `/Users/me/Documents/report.csv` to the clipboard—without opening Terminal, an inspector, or a submenu.
+Copy Path 是一个轻量的原生 macOS 工具，在 Finder 右键菜单中直接加入 **复制路径**。无需打开终端、简介面板或子菜单，即可将 `/Users/me/Documents/report.csv` 这样的完整 POSIX 路径复制到剪贴板。
 
-## Why it is useful
+## 为什么值得装
 
-- **Right where you need it.** The command sits in Finder's top-level context menu.
-- **Files and folders.** It works with ordinary local items and mounted volumes.
-- **Multiple selections.** Every selected path is copied on its own line.
-- **Native and focused.** A small Swift app plus a Finder Sync extension; no background service.
-- **Private by design.** No network access, analytics, account, or file-content reading.
+- **就在右键菜单里。** 无需进入二级菜单，选中文件即可使用。
+- **同时支持文件和文件夹。** 适用于普通本地项目及挂载卷。
+- **支持多选。** 每个路径占一行，一次复制全部选中项。
+- **原生且专注。** 仅包含一个 Swift 主应用和一个 Finder Sync 扩展，没有后台服务。
+- **隐私优先。** 不联网、不收集数据、不读取文件内容。
 
-## Use it
+## 使用方法
 
-1. Put `CopyPath.app` in `/Applications` and open it once.
-2. Click **启用 Finder 扩展** (Enable Finder Extension).
-3. Enable **复制路径 Finder 扩展** in macOS settings.
-4. In Finder, right-click one or more files or folders and choose **复制路径**.
+1. 将 `CopyPath.app` 放入 `/Applications`，首次打开一次。
+2. 点击 **启用 Finder 扩展**。
+3. 在 macOS 设置中启用 **复制路径 Finder 扩展**。
+4. 在 Finder 中右键一个或多个文件、文件夹，选择 **复制路径**。
 
-For multiple items, the clipboard receives newline-separated paths:
+多选时，剪贴板中会得到按行分隔的路径：
 
 ```text
 /Users/me/Documents/brief.md
 /Users/me/Documents/research.pdf
 ```
 
-## Build from source
+## 从源码构建
 
-Requirements: macOS 13 or later and Xcode Command Line Tools (or Xcode).
+需要 macOS 13 或更高版本，以及 Xcode Command Line Tools（或完整 Xcode）。
 
 ```bash
 git clone https://github.com/tt-a1i/copy-path-finder.git
@@ -55,50 +58,41 @@ xcodebuild \
   build
 ```
 
-Then copy `build/Build/Products/Release/CopyPath.app` to `/Applications`, open it, and enable the extension. The command above creates a local ad-hoc signature. For redistribution, use your own Developer ID certificate and Apple's notarization process.
+构建完成后，将 `build/Build/Products/Release/CopyPath.app` 复制到 `/Applications`，打开应用并启用扩展。
 
-You can also open `CopyPath.xcodeproj` in Xcode, select the **CopyPath** scheme, configure your signing team, and build normally.
+上面的命令使用本地临时签名，适合自行使用。如果要向他人分发，请使用自己的 Developer ID 证书签名，并完成 Apple 公证。你也可以直接在 Xcode 中打开 `CopyPath.xcodeproj`，选择 **CopyPath** Scheme、配置签名团队后正常构建。
 
-## Privacy and permissions
+## 隐私与权限
 
-Copy Path deliberately has a narrow job:
+Copy Path 只做一件事，并刻意保持最小权限：
 
-| It does | It does not |
+| 它会做什么 | 它不会做什么 |
 | --- | --- |
-| Read the URLs of items currently selected in Finder | Read file contents |
-| Convert those URLs to POSIX path strings | Send network requests |
-| Write the resulting strings to the system clipboard | Collect telemetry or personal data |
+| 获取 Finder 当前选中项的 URL | 读取文件内容 |
+| 将 URL 转换为 POSIX 路径字符串 | 发起网络请求 |
+| 将路径字符串写入系统剪贴板 | 收集遥测或个人数据 |
 
-Both the host app and Finder extension use the macOS App Sandbox. The project declares no network entitlements.
+主应用与 Finder 扩展均启用了 macOS App Sandbox，项目没有声明网络权限。
 
-## Notes and limitations
+## 注意事项
 
-- Finder Sync extensions can cover ordinary local folders and mounted volumes. Some File Provider locations—such as cloud-backed virtual domains—may keep control of their own Finder integration.
-- If the menu does not appear, open the app and use **管理 Finder 扩展** (Manage Finder Extension) to confirm that the extension is enabled, then relaunch Finder if necessary.
-- Builds made with the command above are not notarized. Review the source and build locally, or sign and notarize your own distribution.
+- Finder Sync 扩展适用于普通本地目录和挂载卷。部分由 File Provider 管理的云端虚拟目录可能由其所属应用控制 Finder 集成，因此不一定显示本菜单。
+- 如果菜单没有出现，请打开主应用，点击 **管理 Finder 扩展**，确认扩展已启用；必要时重新启动 Finder。
+- 使用上述命令得到的本地构建未经 Apple 公证。建议检查源码后自行构建；如需分发，请使用 Developer ID 签名并完成公证。
 
-## Project layout
+## 项目结构
 
 ```text
-CopyPathApp/       Host app and extension-status UI
-CopyPathFinder/    Finder contextual-menu extension
-Assets/            Reproducible app-icon generator
-docs/images/       README artwork
+CopyPathApp/       主应用与扩展状态界面
+CopyPathFinder/    Finder 右键菜单扩展
+Assets/            可复现的应用图标生成器
+docs/images/       README 图片素材
 ```
 
-## Contributing
+## 参与贡献
 
-Small, focused pull requests are welcome. Please keep the utility native, dependency-free, and privacy-preserving. For bugs, include your macOS version, the Finder location involved, and whether the extension is shown as enabled.
+欢迎提交小而专注的 Pull Request。请尽量保持项目原生、零依赖和隐私友好。报告问题时，请附上 macOS 版本、对应的 Finder 位置，以及系统中显示的扩展启用状态。
 
-<details>
-<summary><strong>中文说明</strong></summary>
-
-Copy Path 是一个轻量的原生 macOS Finder 扩展。安装并启用后，在 Finder 中右键一个或多个文件、文件夹，选择“复制路径”，即可把完整 POSIX 路径复制到剪贴板；多选时每行一个路径。
-
-项目不联网、不读取文件内容、不收集遥测。源码构建默认使用本地临时签名，适合自行使用；若要分发二进制，请使用 Developer ID 签名并完成 Apple 公证。
-
-</details>
-
-## License
+## 开源许可
 
 [MIT](LICENSE) © 2026 tt-a1i
