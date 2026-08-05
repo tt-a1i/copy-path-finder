@@ -29,6 +29,19 @@ Copy Path is a tiny native macOS utility that adds **复制路径** (Copy Path) 
 3. Enable **复制路径 Finder 扩展** in macOS settings.
 4. In Finder, right-click one or more files or folders and choose **复制路径**.
 
+## Install with an AI agent
+
+Paste this into Codex, Claude Code, or another agent with terminal/desktop access:
+
+```text
+Install Copy Path for Finder v1.1.0 on this Mac. Follow the complete installation specification at:
+https://raw.githubusercontent.com/tt-a1i/copy-path-finder/main/docs/AI_AGENT_INSTALL.md
+
+Execute the work instead of only giving me commands. Preflight the Mac, download only from the official GitHub Release, compare the fixed SHA-256, then verify the extracted app's codesign integrity, version, bundle IDs, and Universal architectures before installing it in /Applications. If an older copy exists, report it and create a recoverable backup instead of overwriting it. Do not remove quarantine attributes or silently bypass Gatekeeper. Ask for my explicit approval when macOS requires Open Anyway, enabling the Finder extension, or restarting Finder, and help me complete those steps. Finish by verifying extension registration and report the installed version, architectures, checksum, install path, backup path, and any remaining user action. Continue until installation is complete unless a real system-authorization step requires me.
+```
+
+[See the complete AI-agent prompt and acceptance checks](docs/AI_AGENT_INSTALL.md#english)
+
 ## Why it is useful
 
 - **Right where you need it.** The command sits in Finder's top-level context menu.

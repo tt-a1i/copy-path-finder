@@ -29,6 +29,19 @@ Copy Path 是一个轻量的原生 macOS 工具，在 Finder 右键菜单中直�
 3. 在 macOS 设置中启用 **复制路径 Finder 扩展**。
 4. 在 Finder 中右键一个或多个文件、文件夹，选择 **复制路径**。
 
+## 交给 AI Agent 安装
+
+把下面整段复制给 Codex、Claude Code 或其他能操作终端/桌面的 Agent：
+
+```text
+请在这台 Mac 上安装 Copy Path for Finder v1.1.0。完整安装规范在：
+https://raw.githubusercontent.com/tt-a1i/copy-path-finder/main/docs/AI_AGENT_INSTALL.md
+
+严格按文档执行，不要只给我命令：完成环境预检、从官方 GitHub Release 下载、核对固定 SHA-256、解压后验证 codesign/版本/Bundle ID/双架构，再安装到 /Applications。若已有旧版本，先报告并创建可恢复备份，不要直接覆盖。不要使用 xattr 删除隔离属性或静默绕过 Gatekeeper；需要“仍要打开”、启用 Finder 扩展或重启 Finder 时，明确请求我的确认并协助完成。最后验证扩展注册状态，并给出版本、架构、校验和、安装位置、备份位置和仍需人工操作的回执。除非确实需要我的系统授权，否则持续执行到安装完成。
+```
+
+[查看完整 AI Agent 安装提示词与验收标准](docs/AI_AGENT_INSTALL.md)
+
 ## 为什么值得装
 
 - **就在右键菜单里。** 无需进入二级菜单，选中文件即可使用。
