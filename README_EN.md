@@ -17,6 +17,18 @@
 
 Copy Path is a tiny native macOS utility that adds **复制路径** (Copy Path) directly to Finder's contextual menu. It copies absolute POSIX paths such as `/Users/me/Documents/report.csv` to the clipboard—without opening Terminal, an inspector, or a submenu.
 
+## Download and install
+
+[Download the v1.1.0 Universal build](https://github.com/tt-a1i/copy-path-finder/releases/download/v1.1.0/CopyPath-1.1.0-macOS-universal.zip) for Apple Silicon and Intel Macs running macOS 13 or later.
+
+> [!IMPORTANT]
+> The current download uses a local ad-hoc signature and is **not Apple-notarized**. If Gatekeeper blocks the first launch, verify the [SHA-256 checksum](https://github.com/tt-a1i/copy-path-finder/releases/download/v1.1.0/SHA256SUMS.txt), then Control-click the app and choose **Open**, or allow it under **System Settings → Privacy & Security**. Build from source below if you prefer not to use an unnotarized binary.
+
+1. Unzip the download and move `CopyPath.app` to `/Applications`.
+2. Open the app once and click **启用 Finder 扩展** (Enable Finder Extension).
+3. Enable **复制路径 Finder 扩展** in macOS settings.
+4. In Finder, right-click one or more files or folders and choose **复制路径**.
+
 ## Why it is useful
 
 - **Right where you need it.** The command sits in Finder's top-level context menu.
@@ -24,13 +36,6 @@ Copy Path is a tiny native macOS utility that adds **复制路径** (Copy Path) 
 - **Multiple selections.** Every selected path is copied on its own line.
 - **Native and focused.** A small Swift app plus a Finder Sync extension; no background service.
 - **Private by design.** No network access, analytics, account, or file-content reading.
-
-## Use it
-
-1. Put `CopyPath.app` in `/Applications` and open it once.
-2. Click **启用 Finder 扩展** (Enable Finder Extension).
-3. Enable **复制路径 Finder 扩展** in macOS settings.
-4. In Finder, right-click one or more files or folders and choose **复制路径**.
 
 For multiple items, the clipboard receives newline-separated paths:
 

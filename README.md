@@ -17,6 +17,18 @@
 
 Copy Path 是一个轻量的原生 macOS 工具，在 Finder 右键菜单中直接加入 **复制路径**。无需打开终端、简介面板或子菜单，即可将 `/Users/me/Documents/report.csv` 这样的完整 POSIX 路径复制到剪贴板。
 
+## 下载与安装
+
+[下载 v1.1.0 Universal 版本](https://github.com/tt-a1i/copy-path-finder/releases/download/v1.1.0/CopyPath-1.1.0-macOS-universal.zip)（同时支持 Apple Silicon 与 Intel，macOS 13+）。
+
+> [!IMPORTANT]
+> 当前下载包使用本地临时签名，**未经 Apple 公证**。首次打开若被 Gatekeeper 阻止，请在确认 [SHA-256 校验和](https://github.com/tt-a1i/copy-path-finder/releases/download/v1.1.0/SHA256SUMS.txt) 后，右键应用选择“打开”，或前往“系统设置 → 隐私与安全性”选择“仍要打开”。若介意此限制，请按下文从源码构建。
+
+1. 解压下载包，将 `CopyPath.app` 移入 `/Applications`。
+2. 首次打开应用，点击 **启用 Finder 扩展**。
+3. 在 macOS 设置中启用 **复制路径 Finder 扩展**。
+4. 在 Finder 中右键一个或多个文件、文件夹，选择 **复制路径**。
+
 ## 为什么值得装
 
 - **就在右键菜单里。** 无需进入二级菜单，选中文件即可使用。
@@ -24,13 +36,6 @@ Copy Path 是一个轻量的原生 macOS 工具，在 Finder 右键菜单中直�
 - **支持多选。** 每个路径占一行，一次复制全部选中项。
 - **原生且专注。** 仅包含一个 Swift 主应用和一个 Finder Sync 扩展，没有后台服务。
 - **隐私优先。** 不联网、不收集数据、不读取文件内容。
-
-## 使用方法
-
-1. 将 `CopyPath.app` 放入 `/Applications`，首次打开一次。
-2. 点击 **启用 Finder 扩展**。
-3. 在 macOS 设置中启用 **复制路径 Finder 扩展**。
-4. 在 Finder 中右键一个或多个文件、文件夹，选择 **复制路径**。
 
 多选时，剪贴板中会得到按行分隔的路径：
 
