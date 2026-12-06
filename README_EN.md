@@ -3,7 +3,7 @@
   <h1>Copy Path for Finder</h1>
   <p><strong>One right-click. The full POSIX path. Nothing else.</strong></p>
   <p>
-    <a href="README.md">简体中文</a> · <strong>English</strong>
+    <a href="README.md">简体中文</a> · <strong>English</strong> · <a href="https://tt-a1i.github.io/copy-path-finder/">Website</a>
   </p>
   <p>
     <img alt="macOS 13+" src="https://img.shields.io/badge/macOS-13%2B-111827?logo=apple&amp;logoColor=white">

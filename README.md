@@ -3,7 +3,7 @@
   <h1>Finder 复制路径</h1>
   <p><strong>右键一下，复制完整路径。仅此而已。</strong></p>
   <p>
-    <strong>简体中文</strong> · <a href="README_EN.md">English</a>
+    <strong>简体中文</strong> · <a href="README_EN.md">English</a> · <a href="https://tt-a1i.github.io/copy-path-finder/">官网</a>
   </p>
   <p>
     <img alt="macOS 13+" src="https://img.shields.io/badge/macOS-13%2B-111827?logo=apple&amp;logoColor=white">
