@@ -2,6 +2,11 @@
 
 本项目遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## 未发布
+
+- 在 Finder 窗口空白处右键，新增“复制当前文件夹路径”。
+- 菜单与主应用界面支持英文，跟随系统语言。
+
 ## 1.1.0 — 2026-08-05
 
 首个公开发行版本。
@@ -22,6 +27,11 @@ GitHub Release 中的 Universal 应用使用本地临时签名，未经 Apple �
 # Changelog
 
 This project follows [Semantic Versioning](https://semver.org/).
+
+## Unreleased
+
+- Adds **Copy Folder Path** when you right-click empty space in a Finder window.
+- The menu and app now follow the system language (English or Chinese).
 
 ## 1.1.0 — 2026-08-05
 

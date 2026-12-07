@@ -15,11 +15,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             backing: .buffered,
             defer: false
         )
-        window.title = "复制路径"
+        window.title = localized("复制路径", "Copy Path")
         window.center()
         window.isReleasedWhenClosed = false
 
-        let title = NSTextField(labelWithString: "Finder 右键复制路径")
+        let title = NSTextField(labelWithString: localized("Finder 右键复制路径", "Copy Path for Finder"))
         title.font = .systemFont(ofSize: 24, weight: .semibold)
         title.alignment = .center
 
@@ -43,11 +43,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         settingsButton.bezelStyle = .rounded
         settingsButton.controlSize = .large
         settingsButton.keyEquivalent = "\r"
-        settingsButton.image = NSImage(systemSymbolName: "puzzlepiece.extension", accessibilityDescription: "Finder 扩展")
+        settingsButton.image = NSImage(systemSymbolName: "puzzlepiece.extension", accessibilityDescription: localized("Finder 扩展", "Finder extension"))
         settingsButton.imagePosition = .imageLeading
 
         let uninstallHint = NSTextField(
-            wrappingLabelWithString: "停用或卸载：先在扩展设置中关闭本扩展，再将“复制路径”应用移到废纸篓。"
+            wrappingLabelWithString: localized("停用或卸载：先在扩展设置中关闭本扩展，再将“复制路径”应用移到废纸篓。",
+                                               "To turn it off or uninstall, disable the extension in Settings, then move Copy Path to the Trash.")
         )
         uninstallHint.font = .systemFont(ofSize: 12)
         uninstallHint.textColor = .tertiaryLabelColor
@@ -92,21 +93,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func refreshExtensionState() {
         let isEnabled = FIFinderSyncController.isExtensionEnabled
 
-        statusLabel.stringValue = isEnabled ? "Finder 扩展已启用" : "Finder 扩展尚未启用"
+        statusLabel.stringValue = isEnabled ? localized("Finder 扩展已启用", "Finder extension is on")
+                                             : localized("Finder 扩展尚未启用", "Finder extension is off")
         statusIcon.image = NSImage(
             systemSymbolName: isEnabled ? "checkmark.circle.fill" : "exclamationmark.circle.fill",
             accessibilityDescription: statusLabel.stringValue
         )
         statusIcon.contentTintColor = isEnabled ? .systemGreen : .systemOrange
         detailLabel.stringValue = isEnabled
-            ? "在 Finder 中右键一个或多个文件，选择“复制路径”。多个路径会按行复制到剪贴板。"
-            : "请打开 Finder 扩展设置并启用“复制路径 Finder 扩展”，然后返回本应用确认状态。"
-        settingsButton.title = isEnabled ? "管理 Finder 扩展" : "启用 Finder 扩展"
+            ? localized("在 Finder 中右键文件选择“复制路径”，多个路径按行复制；在窗口空白处右键可复制当前文件夹路径。",
+                        "Right-click files in Finder and choose Copy Path; several paths are copied one per line. Right-click empty space to copy the folder’s path.")
+            : localized("请打开 Finder 扩展设置并启用“复制路径 Finder 扩展”，然后返回本应用确认状态。",
+                        "Open the Finder extension settings, turn on the Copy Path extension, then come back here to check.")
+        settingsButton.title = isEnabled ? localized("管理 Finder 扩展", "Manage Finder Extension")
+                                         : localized("启用 Finder 扩展", "Enable Finder Extension")
     }
 
     @objc private func openExtensionSettings() {
         FIFinderSyncController.showExtensionManagementInterface()
     }
+}
+
+/// Chinese for zh* system languages, English otherwise.
+private func localized(_ zh: String, _ en: String) -> String {
+    (Locale.preferredLanguages.first ?? "").lowercased().hasPrefix("zh") ? zh : en
 }
 
 @main

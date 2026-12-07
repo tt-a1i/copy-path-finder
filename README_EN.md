@@ -47,6 +47,8 @@ Execute the work instead of only giving me commands. Preflight the Mac, download
 - **Right where you need it.** The command sits in Finder's top-level context menu.
 - **Files and folders.** It works with ordinary local items and mounted volumes.
 - **Multiple selections.** Every selected path is copied on its own line.
+- **The folder you are in.** Right-click empty space in a Finder window and choose **Copy Folder Path**.
+- **English and Chinese.** The menu and app follow your system language.
 - **Native and focused.** A small Swift app plus a Finder Sync extension; no background service.
 - **Private by design.** No network access, analytics, account, or file-content reading.
 
