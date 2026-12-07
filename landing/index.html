@@ -531,7 +531,7 @@
           </div>
         </div>
         <figcaption class="stage-cap">
-          <span lang="en">Select one or more items, right-click, choose <b>复制路径</b>. Each path lands on its own line.</span>
+          <span lang="en">Select one or more items, right-click, choose <b>Copy Path</b> (复制路径). Each path lands on its own line.</span>
           <span lang="zh-CN">选中一个或多个项目，右键选择 <b>复制路径</b>，每条路径独占一行。</span>
         </figcaption>
       </figure>
@@ -569,6 +569,21 @@
           <div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10M7 10h10M7 16h10"/><circle cx="3.5" cy="4" r=".9" fill="currentColor"/><circle cx="3.5" cy="10" r=".9" fill="currentColor"/><circle cx="3.5" cy="16" r=".9" fill="currentColor"/></svg></div>
           <h3><span lang="en">Multiple selections</span><span lang="zh-CN">支持多选</span></h3>
           <p><span lang="en">Select a whole batch. Every path is copied in one go, one per line.</span><span lang="zh-CN">一次选中多项，全部路径一起复制，每条一行。</span></p>
+        </article>
+        <article class="feat">
+          <div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M2.5 7h15"/><path d="m8 11.5 2 2 2-2"/></svg></div>
+          <h3><span lang="en">The folder you’re in</span><span lang="zh-CN">当前文件夹</span></h3>
+          <p><span lang="en">Right-click empty space in a Finder window and choose <b>Copy Folder Path</b>.</span><span lang="zh-CN">在 Finder 窗口空白处右键，选择 <b>复制当前文件夹路径</b>。</span></p>
+        </article>
+        <article class="feat">
+          <div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.2 2.2 12.8 0 15M10 2.5c-2.2 2.2-2.2 12.8 0 15"/></svg></div>
+          <h3><span lang="en">Speaks your language</span><span lang="zh-CN">中英双语</span></h3>
+          <p><span lang="en">Menu items and the app follow your macOS language — English or Chinese.</span><span lang="zh-CN">菜单与主应用跟随系统语言，自动显示中文或英文。</span></p>
+        </article>
+        <article class="feat">
+          <div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5v15M2.5 10h15"/><circle cx="10" cy="10" r="3"/></svg></div>
+          <h3><span lang="en">Zero setup after enabling</span><span lang="zh-CN">启用后零配置</span></h3>
+          <p><span lang="en">No preferences, no shortcuts to learn. Turn the extension on once and it’s just there.</span><span lang="zh-CN">没有偏好设置、无需记快捷键。启用一次扩展，之后一直都在。</span></p>
         </article>
         <article class="feat wide">
           <div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 6-4 4 4 4M13 6l4 4-4 4"/></svg></div>
@@ -623,11 +638,11 @@
           <div class="flow">
             <div class="flow-step">
               <div class="dot"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v10l2.6-2.4 1.7 3.9 1.7-.8-1.7-3.8H12z"/></svg></div>
-              <div><b><span lang="en">You choose 复制路径</span><span lang="zh-CN">你点击“复制路径”</span></b><span class="t"><span lang="en">Finder asks the extension for its menu only for the item context menu.</span><span lang="zh-CN">只有在项目右键菜单中，Finder 才会向扩展请求菜单。</span></span></div>
+              <div><b><span lang="en">You choose 复制路径</span><span lang="zh-CN">你点击“复制路径”</span></b><span class="t"><span lang="en">Finder asks the extension for its menu only when you right-click items or a window’s empty space.</span><span lang="zh-CN">只有右键项目或窗口空白处时，Finder 才会向扩展请求菜单。</span></span></div>
             </div>
             <div class="flow-step">
               <div class="dot"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h6"/></svg></div>
-              <div><b><span lang="en">It reads the selection</span><span lang="zh-CN">读取选中项</span></b><span class="t"><span lang="en">Only the selected item URLs, via <code>selectedItemURLs()</code>.</span><span lang="zh-CN">仅通过 <code>selectedItemURLs()</code> 获取选中项的 URL。</span></span></div>
+              <div><b><span lang="en">It reads the selection</span><span lang="zh-CN">读取选中项</span></b><span class="t"><span lang="en">Only the selected item URLs, or the open folder via <code>targetedURL()</code>.</span><span lang="zh-CN">仅获取选中项的 URL，或通过 <code>targetedURL()</code> 获取当前文件夹。</span></span></div>
             </div>
             <div class="flow-step">
               <div class="dot"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="8" height="11" rx="1.5"/><path d="M6.5 2.5h3v1.6h-3z"/></svg></div>
